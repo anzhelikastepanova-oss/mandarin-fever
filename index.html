@@ -843,4 +843,29 @@ body.game-playing:has(.dinner-layout) .game-board .board-content{width:100%!impo
   }
 }
 </style>
+
+<style id="v13-landscape-fixes">
+@media (orientation: landscape) and (max-height: 500px) {
+  body:not(.game-mode):not(.auth-mode):has(.board:not([hidden]) .doors),
+  body.game-playing:has(.arch-layout) {height:auto!important;min-height:100svh!important;overflow-y:auto!important;overflow-x:hidden!important;}
+  body:not(.game-mode):not(.auth-mode):has(.board:not([hidden]) .doors) main,
+  body.game-playing:has(.arch-layout) main {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important;padding:12px!important;}
+  body:not(.game-mode):not(.auth-mode):has(.board:not([hidden]) .doors) .layout {height:auto!important;min-height:0!important;max-height:none!important;width:100%!important;grid-template-columns:minmax(0,1fr) minmax(100px,22%)!important;align-items:start!important;overflow:visible!important;}
+  body:not(.game-mode):not(.auth-mode) .layout>.board:not([hidden]):has(.doors),
+  body.game-playing:has(.arch-layout) .layout>.game-board {height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;container-type:inline-size!important;contain:none!important;overflow:visible!important;width:100%!important;}
+  body:not(.game-mode):not(.auth-mode) .board:has(.doors) .board-content,
+  body.game-playing .game-board .board-content:has(.arch-layout) {position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:16px!important;display:flex!important;flex-direction:column!important;gap:12px!important;justify-content:flex-start!important;}
+  body:not(.game-mode):not(.auth-mode) .doors {height:auto!important;flex:none!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:10px!important;}
+  body:not(.game-mode):not(.auth-mode) .doors .door {width:100%!important;height:auto!important;max-width:140px!important;min-height:0!important;aspect-ratio:3/4!important;}
+  body:not(.game-mode):not(.auth-mode):has(.board:not([hidden]) .doors) .side-column {position:relative!important;inset:auto!important;height:auto!important;align-self:start!important;}
+  body:not(.game-mode):not(.auth-mode):has(.board:not([hidden]) .doors) .side-column .mascot {position:relative!important;inset:auto!important;transform:none!important;}
+  body.game-playing:has(.arch-layout) .layout {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;width:100%!important;}
+  body.game-playing .game-board .board-content:has(.arch-layout)>* {flex:none!important;max-width:100%!important;box-sizing:border-box!important;}
+  body.game-playing .game-board .arch-layout {height:auto!important;min-height:0!important;max-height:none!important;grid-template-columns:minmax(0,1fr) minmax(120px,30%)!important;align-items:start!important;}
+  body.game-playing .game-board .arch-field {height:auto!important;container-type:inline-size!important;}
+  body.game-playing .game-board .arch-grid {width:min(100%,420px)!important;height:auto!important;aspect-ratio:1!important;}
+  body.game-playing .game-board .arch-bank {height:auto!important;max-height:none!important;overflow:visible!important;}
+  body.game-playing .game-board .board-content:has(.arch-layout)>.game-actions {position:static!important;inset:auto!important;transform:none!important;margin:0!important;flex-wrap:wrap!important;}
+}
+</style>
 </body></html>

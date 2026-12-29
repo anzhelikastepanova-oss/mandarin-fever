@@ -235,6 +235,8 @@ html,body{width:100%;height:100%;min-height:0;max-height:100%;overflow:hidden}
 .story-inner .new-year-greeting{padding:0}
 .story-inner .new-year-greeting .mascot{width:min(46%,34vh,224px);margin-bottom:clamp(12px,2.8vh,25px)}
 .story-inner .closing-wish{margin-top:clamp(12px,2.3vh,22px)}
+.emoji-pack-cta{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin-top:clamp(14px,2.5vh,22px);text-decoration:none;text-align:center;touch-action:manipulation;font-size:16px}
+.emoji-pack-cta:focus-visible{outline:3px solid #432289;outline-offset:4px}
 .nav{
  position:static;inset:auto;height:100%;min-height:0;max-height:100%;width:100%;margin:0;
  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
@@ -413,7 +415,7 @@ function content(){
  return '<div class="reveal">'+eyebrow('Общие итоги')+title('У нас получился <em>целый мандариновый мир</em>')+sub(items.length?'Вот сколько всего мандаринового получилось за этот декабрь.':'Спасибо, что этот декабрь стал немного теплее!')+(items.length?'<div class="stats-grid" data-count="'+items.length+'">'+items.map(x=>stat(fmt(x[0]),x[1])).join('')+'</div>':'')+(extras.length?'<div class="shared-extra" data-count="'+extras.length+'">'+extras.join('')+'</div>':'')+'</div>';
  }
  case 9:return wrap(eyebrow('На память')+title('Забери частичку <em>этого декабря</em>')+sub(p.score?'Твоя открытка с итогами и номинацией — на память об этом декабре.':'Твоя праздничная открытка от Мандаринки — на память об этом декабре.')+'<div class="actions"><button class="button" id="save-card">Сохранить PNG ↓</button><button id="share-card" class="button secondary" hidden>Поделиться</button></div>','<div class="postcard-wrap reveal" style="--i:1"><span class="spark a">✦</span><span class="spark b">✧</span><div class="postcard"><canvas id="card" width="1080" height="1350" aria-label="Персональная открытка"></canvas></div></div>');
- case 10:return '<div class="credits center reveal new-year-greeting">'+mascot('garland')+title('С Новым годом!')+sub('Пусть в новом году будет побольше маленьких радостей, больших побед и людей, с которыми хочется разделить мандаринку.')+'<p class="closing-wish">Спасибо за этот декабрь вместе! 🍊</p></div>';
+ case 10:return '<div class="credits center reveal new-year-greeting">'+mascot('garland')+title('С Новым годом!')+sub('Пусть в новом году будет побольше маленьких радостей, больших побед и людей, с которыми хочется разделить мандаринку.')+'<p class="closing-wish">Спасибо за этот декабрь вместе! 🍊</p><a class="button emoji-pack-cta" href="https://t.me/addemoji/MandarinMood" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Забрать эмодзи-пак</a></div>';
 
  }
 }

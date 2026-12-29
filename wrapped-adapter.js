@@ -43,7 +43,7 @@
    payload=res.wrapped;
    dialog=document.createElement('dialog');dialog.className='mf-wrapped-dialog';dialog.setAttribute('aria-label','Твой мандариновый декабрь');
    const back=document.createElement('button');back.type='button';back.className='mf-wrapped-close';back.textContent='В календарь ×';back.onclick=close;
-   frame=document.createElement('iframe');frame.title='Твои итоги адвента';frame.setAttribute('sandbox','allow-scripts allow-downloads');frame.src=new URL('wrapped.html?v=20261229.4',location.href).href;
+   frame=document.createElement('iframe');frame.title='Твои итоги адвента';frame.setAttribute('sandbox','allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox');frame.src=new URL('wrapped.html?v=20261229.8',location.href).href;
    dialog.append(back,frame);document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();close()});dialog.showModal();
   }catch{if(dialog){const d=dialog;dialog=null;frame=null;d.remove();}payload=null;cta.hidden=true;nextCheck=Date.now()+120000;}
   finally{cta.disabled=false;}

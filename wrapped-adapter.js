@@ -2,7 +2,7 @@
 // Requires existing qaRequest, qaSync, activeProfile; does not touch scoring or sync.
 (()=>{
  'use strict';
- const cutoff=Date.parse('2026-12-30T00:00:00+03:00');
+ const cutoff=Date.parse('2026-12-30T10:00:00+03:00');
  const doors=document.querySelector('.doors');
  if(!doors||typeof qaRequest!=='function')return;
  const cta=document.createElement('button');cta.type='button';cta.className='mf-wrapped-cta';cta.hidden=true;
